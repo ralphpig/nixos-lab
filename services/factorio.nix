@@ -88,7 +88,7 @@ in
   };
 
   services.factorio = {
-    enable = false;
+    enable = true;
     package = unstable.factorio-headless;
 
     stateDirName = "factorio"; # dir in /var/lib; this is the default

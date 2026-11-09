@@ -4,18 +4,14 @@
 
 {
   imports = [
+    ./secrets.nix
     ./services/dyndns.nix
-    ./services/traefik.nix
-    ./services/home_assistant.nix
-    ./services/n8n.nix
-    ./services/pihole.nix
     ./services/factorio.nix
+    ./services/home_assistant.nix
     ./services/minecraft.nix
     ./services/n8n.nix
-  ];
-
-  systemd.tmpfiles.rules = [
-    "d /etc/credentials 0700 root root -"
+    ./services/pihole.nix
+    ./services/traefik.nix
   ];
 
   boot.supportedFilesystems = [ "nfs" ];

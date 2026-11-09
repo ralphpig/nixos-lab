@@ -2,7 +2,7 @@
 
 {
   services.n8n = {
-    enable = true;
+    enable = false;
     openFirewall = true;
 
     # environment variables that n8n will use.

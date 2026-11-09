@@ -51,8 +51,8 @@
   # For ACME DNS Challenge
   cloudflare = {
     email = "...";
-    # TODO: replace with credential files
-    api_token = "...";
+    zone = "...";
+    # The API token lives in secrets.yaml (sops-nix), not here.
   };
 
   root_user = {

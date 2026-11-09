@@ -1,5 +1,6 @@
 {
   cfg,
+  config,
   ...
 }:
 
@@ -10,10 +11,16 @@
     9090
   ];
 
-  # TODO: use secrets/... file instead of nix module
-  systemd.services.traefik.environment = {
-    CLOUDFLARE_ZONE_API_TOKEN = cfg.cloudflare.api_token;
-    CLOUDFLARE_DNS_API_TOKEN = cfg.cloudflare.api_token;
+  # Token is delivered via systemd credentials (not the Nix store).
+  # lego reads the *_FILE variants; %d expands to the unit's credentials dir.
+  systemd.services.traefik = {
+    environment = {
+      CLOUDFLARE_ZONE_API_TOKEN_FILE = "%d/cloudflare_token";
+      CLOUDFLARE_DNS_API_TOKEN_FILE = "%d/cloudflare_token";
+    };
+    serviceConfig.LoadCredential = [
+      "cloudflare_token:${config.sops.secrets.cloudflare_api_token.path}"
+    ];
   };
 
   # If I need docker

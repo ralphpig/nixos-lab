@@ -1,0 +1,13 @@
+# Run `ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub` on the host (or
+# `ssh-keyscan <host> | ssh-to-age`) and paste the result under `host`.
+# Generate your personal key with `age-keygen -o ~/.config/sops/age/keys.txt`
+# and paste its public key under `admin`.
+keys:
+  - &remote--nixos-lab age15zhsa7zhzjqmumfuqzxzsa7s6pelxaamhwkhzv5tutyaxgk77f7qt5sx5e
+  - &deploy--ralphpig-nixos-zfs age10js05kng0s38kmnpyrsum2hf9pg0us4a7mc5d83n0ltscke9t9yqpn4k6d
+creation_rules:
+  - path_regex: secrets\.yaml$
+    key_groups:
+      - age:
+          - *remote--nixos-lab
+          - *deploy--ralphpig-nixos-zfs

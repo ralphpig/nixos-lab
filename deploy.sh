@@ -8,6 +8,8 @@ fi
 
 # Secrets are NOT synced: secrets.yaml is sops-encrypted and committed, and is
 # decrypted on the host with its SSH host key. env.nix holds non-secret config only.
+#
+# /etc/nixos on the host is what system.autoUpgrade builds from (path:/etc/nixos).
 rsync -rv \
   --delete \
   --chmod=D700,F600 \
@@ -16,7 +18,9 @@ rsync -rv \
   --rsync-path="sudo rsync" \
   ./ ${NIXOS_HOST}:/etc/nixos/
 
+# `path:` (not a git flake) so the gitignored env.nix is included.
 # --build-host ${NIXOS_HOST} \
 nixos-rebuild \
   --target-host ${NIXOS_HOST} \
-  -I nixos-config=./configuration.nix switch
+  --flake "path:$(pwd)#nixos-lab" \
+  switch

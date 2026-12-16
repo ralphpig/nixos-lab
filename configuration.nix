@@ -31,8 +31,24 @@ in
     "ttyS0"
   ];
 
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+  # Flakes only; nixpkgs comes from flake.lock (NIX_PATH/registry are set from it).
+  nix.channel.enable = false;
+
   system.autoUpgrade = {
     enable = true;
+    # /etc/nixos is rsynced by deploy.sh (no .git, includes env.nix) => path: flake.
+    flake = "path:/etc/nixos#nixos-lab";
+    # Pull the latest nixos-26.11 (etc.) each night without rewriting the lock
+    # deployed from the repo. The repo's flake.lock stays the source of truth.
+    upgrade = false;
+    flags = [
+      "--recreate-lock-file"
+      "--no-write-lock-file"
+    ];
     allowReboot = true;
     dates = "03:00";
     rebootWindow = {

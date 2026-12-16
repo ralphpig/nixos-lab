@@ -1,14 +1,10 @@
 {
   cfg,
-  config,
+  pkgs,
   ...
 }:
 
 let
-  unstable = import <nixpkgs-unstable> {
-    config = config.nixpkgs.config;
-  };
-
   dataDir = "/var/lib/minecraft";
 in
 {
@@ -43,7 +39,7 @@ in
   services.minecraft-server = {
     enable = false;
     eula = true;
-    package = unstable.minecraft-server;
+    package = pkgs.unstable.minecraft-server;
     dataDir = dataDir;
     openFirewall = true;
   };

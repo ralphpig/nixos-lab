@@ -29,10 +29,12 @@ in
     ];
   };
 
+  networking.firewall.allowedTCPPorts = [ 8123 ];
+
   services.home-assistant = {
     enable = true;
     configDir = configDir;
-    openFirewall = true;
+    # 26.11: openFirewall was removed (port is no longer known at eval time).
 
     extraComponents = [
       "isal" # https://www.home-assistant.io/integrations/isal
